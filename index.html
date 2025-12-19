@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edebiyat Dünyası - Türk Edebiyatı Rehberi</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>📚 Edebiyat Dünyası</h1>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-section="anasayfa">
+                    <span class="icon">🏠</span> Ana Sayfa
+                </button>
+                <button class="nav-btn" data-section="yazarlar">
+                    <span class="icon">✍️</span> Yazarlar
+                </button>
+                <button class="nav-btn" data-section="eserler">
+                    <span class="icon">📖</span> Eserler
+                </button>
+                <button class="nav-btn" data-section="siirler">
+                    <span class="icon">🎭</span> Şiirler
+                </button>
+                <button class="nav-btn" data-section="terimler">
+                    <span class="icon">📝</span> Edebi Terimler
+                </button>
+                <button class="nav-btn" data-section="quiz">
+                    <span class="icon">❓</span> Quiz
+                </button>
+            </nav>
+            <div class="theme-toggle">
+                <button id="theme-btn">🌙 Karanlık Mod</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Search Bar -->
+            <header class="top-bar">
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="Yazar, eser veya terim ara...">
+                    <button id="search-btn">🔍</button>
+                </div>
+            </header>
+
+            <!-- Dynamic Content Sections -->
+            <div id="content-area">
+                <!-- Ana Sayfa -->
+                <section id="anasayfa" class="content-section active">
+                    <h2>Türk Edebiyatına Hoş Geldiniz</h2>
+                    <p class="intro-text">
+                        Edebiyat Dünyası, Türk edebiyatının zengin mirasını keşfetmeniz için tasarlanmış
+                        kapsamlı bir platformdur. Burada ünlü yazarlarımızı, ölümsüz eserlerini ve
+                        unutulmaz şiirlerini bulabilirsiniz.
+                    </p>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-number" id="yazar-sayisi">0</span>
+                            <span class="stat-label">Yazar</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="eser-sayisi">0</span>
+                            <span class="stat-label">Eser</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="siir-sayisi">0</span>
+                            <span class="stat-label">Şiir</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="terim-sayisi">0</span>
+                            <span class="stat-label">Terim</span>
+                        </div>
+                    </div>
+
+                    <h3>Öne Çıkan Yazarlar</h3>
+                    <div id="featured-authors" class="featured-grid"></div>
+
+                    <h3>Günün Şiiri</h3>
+                    <div id="daily-poem" class="poem-card"></div>
+                </section>
+
+                <!-- Yazarlar -->
+                <section id="yazarlar" class="content-section">
+                    <h2>Türk Edebiyatının Usta Kalemleri</h2>
+                    <div class="filter-bar">
+                        <select id="donem-filter">
+                            <option value="">Tüm Dönemler</option>
+                            <option value="tanzimat">Tanzimat Dönemi</option>
+                            <option value="serveti-funun">Servet-i Fünun</option>
+                            <option value="milli">Milli Edebiyat</option>
+                            <option value="cumhuriyet">Cumhuriyet Dönemi</option>
+                            <option value="cagdas">Çağdaş Edebiyat</option>
+                        </select>
+                    </div>
+                    <div id="yazarlar-list" class="cards-grid"></div>
+                </section>
+
+                <!-- Eserler -->
+                <section id="eserler" class="content-section">
+                    <h2>Ölümsüz Eserler</h2>
+                    <div class="filter-bar">
+                        <select id="tur-filter">
+                            <option value="">Tüm Türler</option>
+                            <option value="roman">Roman</option>
+                            <option value="oyku">Öykü</option>
+                            <option value="siir">Şiir Kitabı</option>
+                            <option value="deneme">Deneme</option>
+                            <option value="tiyatro">Tiyatro</option>
+                        </select>
+                    </div>
+                    <div id="eserler-list" class="cards-grid"></div>
+                </section>
+
+                <!-- Şiirler -->
+                <section id="siirler" class="content-section">
+                    <h2>Türk Şiirinin İncileri</h2>
+                    <div id="siirler-list" class="poems-list"></div>
+                </section>
+
+                <!-- Edebi Terimler -->
+                <section id="terimler" class="content-section">
+                    <h2>Edebi Terimler Sözlüğü</h2>
+                    <div class="alphabet-filter">
+                        <button class="letter-btn active" data-letter="">Tümü</button>
+                        <button class="letter-btn" data-letter="A">A</button>
+                        <button class="letter-btn" data-letter="B">B</button>
+                        <button class="letter-btn" data-letter="C">C</button>
+                        <button class="letter-btn" data-letter="D">D</button>
+                        <button class="letter-btn" data-letter="E">E</button>
+                        <button class="letter-btn" data-letter="F">F</button>
+                        <button class="letter-btn" data-letter="G">G</button>
+                        <button class="letter-btn" data-letter="H">H</button>
+                        <button class="letter-btn" data-letter="I">I</button>
+                        <button class="letter-btn" data-letter="K">K</button>
+                        <button class="letter-btn" data-letter="M">M</button>
+                        <button class="letter-btn" data-letter="N">N</button>
+                        <button class="letter-btn" data-letter="O">O</button>
+                        <button class="letter-btn" data-letter="R">R</button>
+                        <button class="letter-btn" data-letter="S">S</button>
+                        <button class="letter-btn" data-letter="T">T</button>
+                        <button class="letter-btn" data-letter="U">U</button>
+                        <button class="letter-btn" data-letter="Ü">Ü</button>
+                    </div>
+                    <div id="terimler-list" class="terms-list"></div>
+                </section>
+
+                <!-- Quiz -->
+                <section id="quiz" class="content-section">
+                    <h2>Edebiyat Bilgi Yarışması</h2>
+                    <div id="quiz-container">
+                        <div id="quiz-start" class="quiz-start">
+                            <p>Edebiyat bilginizi test etmeye hazır mısınız?</p>
+                            <button id="start-quiz-btn" class="primary-btn">Quiz'i Başlat</button>
+                        </div>
+                        <div id="quiz-content" class="quiz-content hidden">
+                            <div class="quiz-progress">
+                                <span>Soru: <span id="current-q">1</span>/<span id="total-q">10</span></span>
+                                <span>Puan: <span id="score">0</span></span>
+                            </div>
+                            <div id="question-area"></div>
+                            <div id="options-area"></div>
+                            <button id="next-btn" class="primary-btn hidden">Sonraki Soru</button>
+                        </div>
+                        <div id="quiz-result" class="quiz-result hidden">
+                            <h3>Quiz Tamamlandı!</h3>
+                            <p>Toplam Puanınız: <span id="final-score">0</span>/10</p>
+                            <button id="restart-quiz-btn" class="primary-btn">Tekrar Dene</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Search Results -->
+                <section id="search-results" class="content-section">
+                    <h2>Arama Sonuçları</h2>
+                    <div id="results-container"></div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Modal for Detail View -->
+        <div id="modal" class="modal hidden">
+            <div class="modal-content">
+                <button class="close-btn">&times;</button>
+                <div id="modal-body"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
